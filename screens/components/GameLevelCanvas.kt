@@ -18,6 +18,8 @@ import kotlin.math.roundToInt
 @Composable
 fun GameLevelCanvas(
     levelData: List<Int>,
+    width: Int,
+    height: Int,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -33,13 +35,13 @@ fun GameLevelCanvas(
     }
 
     Canvas(modifier = modifier.fillMaxSize()) {
-        val tileWidthPx = size.width / GameLogic.LEVEL_WIDTH
-        val tileHeightPx = size.height / GameLogic.LEVEL_HEIGHT
+        val tileWidthPx = size.width / width
+        val tileHeightPx = size.height / height
         val tileSize = minOf(tileWidthPx, tileHeightPx)
 
-        for (y in 0 until GameLogic.LEVEL_HEIGHT) {
-            for (x in 0 until GameLogic.LEVEL_WIDTH) {
-                val tileIndex = levelData[y * GameLogic.LEVEL_WIDTH + x]
+        for (y in 0 until height) {
+            for (x in 0 until width) {
+                val tileIndex = levelData[y * width + x]
                 val img: ImageBitmap = tiles[tileIndex.coerceIn(0, tiles.lastIndex)]
 
                 drawImage(
